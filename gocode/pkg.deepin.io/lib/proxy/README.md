@@ -3,8 +3,8 @@
 
 ```
 http_proxy="http://user:pass@127.0.0.1:8080/"
-https_proxy="https://127.0.0.1:8080/"
-ftp_proxy="ftp://127.0.0.1:8080/"
+https_proxy="http://127.0.0.1:8080/"
+ftp_proxy="http://127.0.0.1:8080/"
 all_proxy="http://127.0.0.1:8080/"
 SOCKS_SERVER=socks5://127.0.0.1:8000/
 no_proxy="localhost,127.0.0.0/8,::1"

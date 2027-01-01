@@ -35,8 +35,8 @@ import (
 //
 // Examples of proxy environment variables:
 // http_proxy="http://user:pass@127.0.0.1:8080/"
-// https_proxy="https://127.0.0.1:8080/"
-// ftp_proxy="ftp://127.0.0.1:8080/"
+// https_proxy="http://127.0.0.1:8080/"
+// ftp_proxy="http://127.0.0.1:8080/"
 // all_proxy="http://127.0.0.1:8080/"
 // SOCKS_SERVER=socks5://127.0.0.1:8000/
 // no_proxy="localhost,127.0.0.0/8,::1"
@@ -166,6 +166,11 @@ func doSetEnv(env, value string) {
 	}
 }
 
+// getProxyValue builds the proxy URL for an environment variable.
+// The scheme describes how to talk to the proxy itself, not the target URL
+// protocol: http/https/ftp targets are all served by an HTTP CONNECT proxy,
+// so they must use http:// (https:// would make curl etc. attempt TLS to the
+// proxy); only SOCKS uses socks5://.
 func getProxyValue(proxyType string) (proxyValue string) {
 	childSettings, err := getProxyChildSettings(proxyType)
 	if err != nil {
@@ -176,7 +181,13 @@ func getProxyValue(proxyType string) (proxyValue string) {
 		return
 	}
 	port := strconv.Itoa(int(childSettings.GetInt(gkeyProxyPort)))
-	proxyValue = fmt.Sprintf("%s://%s:%s", proxyType, host, port)
+
+	scheme := proxyType
+	switch proxyType {
+	case proxyTypeHttp, proxyTypeHttps, proxyTypeFtp:
+		scheme = "http"
+	}
+	proxyValue = fmt.Sprintf("%s://%s:%s", scheme, host, port)
 	return
 }
 

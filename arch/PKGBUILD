@@ -1,6 +1,6 @@
 # Maintainer: CharOfString <root@charofstring.cc>
 pkgname=golang-gxde-dev
-pkgver=1.0.6
+pkgver=1.0.7
 pkgrel=1
 pkgdesc='Go sources used to build GXDE components (GOPATH at /usr/share/gocode-gxde)'
 arch=('any')

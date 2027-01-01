@@ -1,8 +1,9 @@
-golang-gxde-dev (1.0.6) UNRELEASED; urgency=low
+golang-gxde-dev (1.0.7) UNRELEASED; urgency=low
 
   * 新增处理父亲节、母亲节等非固定节日的机制
   * 修改语言描述（正體中文=》繁體中文（中國臺灣））
   * 日历新增 台湾光复纪念日
   * 移除节日，避免争议
+  * fix: 修复在使用部分代理时协议设置异常的问题
 
- -- gfdgd_xi <3025613752@qq.com>  Sat, 06 Dec 2025 13:24:38 +0800
+ -- gfdgd_xi <3025613752@qq.com>  Fri, 01 Jan 2027 16:18:04 +0800
